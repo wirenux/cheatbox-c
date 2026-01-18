@@ -13,16 +13,16 @@ void display_bento(cJSON *json_data);
 
 int main() {
     CheatData appData;
-    
-    // 1. Interactive Selection (from data.c)
+
+    // Interactive Selection (from data.c)
     int index = select_domain(&appData);
 
     if (index >= 0 && index < appData.count) {
-        // 2. Load the JSON (from data.c)
+        // Load the JSON (from data.c)
         cJSON *json = load_json_file(appData.filenames[index]);
-        
+
         if (json) {
-            // 3. Display the Bento (from display.c)
+            // Display the Bento (from display.c)
             display_bento(json);
             cJSON_Delete(json);
         } else {

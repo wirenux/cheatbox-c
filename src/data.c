@@ -64,9 +64,6 @@ int select_domain(CheatData *data) {
         else if (key == 'B' && selected < data->count - 1) selected++;
         else if (key == 10) return selected;
     }
-
-    printf("test");
-    // system("clear");
 }
 
 cJSON* load_json_file(const char *filename) {
