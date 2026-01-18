@@ -22,12 +22,38 @@ void init_styles() {
     init_pair(CP_LOGO, COLOR_BLUE, -1);
 }
 
+void apply_color_from_json(cJSON *json_data) {
+    cJSON *style = cJSON_GetObjectItem(json_data, "STYLE");
+    if (style) {
+        cJSON *primary = cJSON_GetObjectItem(style, "primary_color");
+        if (primary && primary->valuestring) {
+            if (strcmp(primary->valuestring, "blue") == 0) {
+                init_pair(CP_PRIMARY, COLOR_BLUE, -1);
+                init_pair(CP_LOGO, COLOR_BLUE, -1);
+            } else if (strcmp(primary->valuestring, "yellow") == 0) {
+                init_pair(CP_PRIMARY, COLOR_YELLOW, -1);
+                init_pair(CP_LOGO, COLOR_YELLOW, -1);
+            } else if (strcmp(primary->valuestring, "green") == 0) {
+                init_pair(CP_PRIMARY, COLOR_GREEN, -1);
+                init_pair(CP_LOGO, COLOR_GREEN, -1);
+            } else if (strcmp(primary->valuestring, "red") == 0) {
+                init_pair(CP_PRIMARY, COLOR_RED, -1);
+                init_pair(CP_LOGO, COLOR_RED, -1);
+            } else if (strcmp(primary->valuestring, "magenta") == 0) {
+                init_pair(CP_PRIMARY, COLOR_MAGENTA, -1);
+                init_pair(CP_LOGO, COLOR_MAGENTA, -1);
+            }
+        }
+    }
+}
+
 // Define all color
 void wprint_rich(WINDOW *win, const char *src) {
     const char *p = src;
     while (*p) {
         if (strncmp(p, "[bold black]", 12) == 0) { wattron(win, A_BOLD); p += 12; }
         else if (strncmp(p, "[white]", 7) == 0) { wattron(win, COLOR_PAIR(CP_DEFAULT)); p += 7; }
+        else if (strncmp(p, "[/white]", 8) == 0) { wattron(win, COLOR_PAIR(CP_DEFAULT)); p += 8; }
         else if (strncmp(p, "[yellow]", 8) == 0) { wattron(win, COLOR_PAIR(CP_PRIMARY)); p += 8; }
         else if (strncmp(p, "[blue]", 6) == 0) { wattron(win, COLOR_PAIR(CP_LOGO)); p += 6; }
         else if (strncmp(p, "[/]", 3) == 0) { wattroff(win, A_BOLD); wattron(win, COLOR_PAIR(CP_DEFAULT)); p += 3; }
@@ -110,13 +136,9 @@ void display_bento(cJSON *json_data) {
     curs_set(0);
     keypad(stdscr, TRUE); // Enable arrow keys
     init_styles();
+    apply_color_from_json(json_data);
 
     int primary_pair = CP_PRIMARY;
-    cJSON *style = cJSON_GetObjectItem(json_data, "STYLE");
-    if (style) {
-        if (strstr(cJSON_GetObjectItem(style, "primary_color")->valuestring, "blue")) 
-            init_pair(CP_PRIMARY, COLOR_CYAN, -1);
-    }
 
     // Pre-calculate total height needed for the Pad
     int total_pad_h = 500; // Safe overhead
