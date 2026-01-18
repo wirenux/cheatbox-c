@@ -51,7 +51,7 @@ int select_domain(CheatData *data) {
     int selected = 0;
     while (1) {
         system("clear");
-        printf("CheatBox> Select the cheatsheet to display\n\n");
+        printf("CheatBox-C> Select the cheatsheet to display\n\n");
         for (int i = 0; i < data->count; i++) {
             char display_name[256];
             strcpy(display_name, data->filenames[i]);
