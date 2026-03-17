@@ -134,7 +134,7 @@ After finish editing the `.json` file, run **`make run`** to choose your json fi
 
 ## License
 
-GPL-3.0
+[MIT](./LICENSE)
 
 <div align="center">
   <h3>Drop some star ⭐, would be really appreciated!</h3>
